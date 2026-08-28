@@ -1,0 +1,14 @@
+# HealthConnect no-show prediction
+# Python 3.12.3
+#
+# Exact pins. Reproducibility of a training run depends on the environment
+# being identical, so these are not loosened to ranges.
+
+pandas==3.0.2
+numpy==2.4.4
+scikit-learn==1.8.0
+
+# Documentation build only (docs/build_pdf.py).
+# Also requires pandoc, wkhtmltopdf and graphviz to be installed on the system.
+pypdf==5.9.0
+reportlab==4.4.10
