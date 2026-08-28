@@ -1,0 +1,80 @@
+digraph HealthConnectArchitecture {
+  rankdir=TB;
+  splines=polyline;
+  nodesep=0.45;
+  ranksep=0.60;
+  fontname="Helvetica";
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, margin="0.18,0.10", penwidth=1.1];
+  edge [fontname="Helvetica", fontsize=9, color="#5A6673", penwidth=1.1];
+
+  subgraph cluster_source {
+    label="1. Source systems (clinic side)";
+    fontname="Helvetica-Bold"; fontsize=11; color="#BFC8D2"; style=rounded; bgcolor="#F7F9FB";
+    booking  [label="Booking system\n(appointments, patients)", fillcolor="#DCE7F2", color="#8FAFCF"];
+    reminder [label="Reminder service\n(channel, send status)", fillcolor="#DCE7F2", color="#8FAFCF"];
+  }
+
+  subgraph cluster_data {
+    label="2. Data layer";
+    fontname="Helvetica-Bold"; fontsize=11; color="#BFC8D2"; style=rounded; bgcolor="#F7F9FB";
+    ingest   [label="Ingestion job\n(scheduled extract)", fillcolor="#E6E0F0", color="#A794C4"];
+    validate [label="Schema and quality\nvalidation gate", fillcolor="#E6E0F0", color="#A794C4"];
+    curated  [label="Curated appointment table\n(versioned, append only)", shape=cylinder, style=filled, fillcolor="#E6E0F0", color="#A794C4"];
+  }
+
+  subgraph cluster_feature {
+    label="3. Feature layer (one shared transformation module)";
+    fontname="Helvetica-Bold"; fontsize=11; color="#BFC8D2"; style=rounded; bgcolor="#F7F9FB";
+    featlib  [label="feature_pipeline.py\nsingle code path, offline and online", fillcolor="#FBE7D3", color="#D9A566"];
+    histfeat [label="Patient history service\n(prior appointments, prior no-shows)", fillcolor="#FBE7D3", color="#D9A566"];
+  }
+
+  subgraph cluster_train {
+    label="4. Training (offline)";
+    fontname="Helvetica-Bold"; fontsize=11; color="#BFC8D2"; style=rounded; bgcolor="#F7F9FB";
+    trainpipe [label="Training pipeline\ntemporal split, patient grouped CV", fillcolor="#D8ECDF", color="#7FB894"];
+    evaluate  [label="Evaluation and\nfairness checks", fillcolor="#D8ECDF", color="#7FB894"];
+    registry  [label="Model registry\n(versioned artefact and metrics)", shape=cylinder, style=filled, fillcolor="#D8ECDF", color="#7FB894"];
+  }
+
+  subgraph cluster_serve {
+    label="5. Serving (batch)";
+    fontname="Helvetica-Bold"; fontsize=11; color="#BFC8D2"; style=rounded; bgcolor="#F7F9FB";
+    batch    [label="Nightly scoring job\n(appointments in the next 14 days)", fillcolor="#F5DADA", color="#CE8E8E"];
+    predstore[label="Prediction store\n(risk score and model version)", shape=cylinder, style=filled, fillcolor="#F5DADA", color="#CE8E8E"];
+    action   [label="Outreach worklist\nranked to daily staff capacity", fillcolor="#F5DADA", color="#CE8E8E"];
+  }
+
+  subgraph cluster_monitor {
+    label="6. Monitoring and feedback";
+    fontname="Helvetica-Bold"; fontsize=11; color="#BFC8D2"; style=rounded; bgcolor="#F7F9FB";
+    monitor  [label="Drift and performance monitor\n(inputs, scores, realised outcomes)", fillcolor="#E3E7EB", color="#9AA5B1"];
+    retrain  [label="Retraining trigger\n(scheduled or threshold based)", fillcolor="#E3E7EB", color="#9AA5B1"];
+  }
+
+  booking  -> ingest;
+  reminder -> ingest;
+  ingest   -> validate;
+  validate -> curated [label="  pass"];
+  validate -> monitor [label="  fail: quarantine\l  and alert\l", style=dashed, constraint=false];
+
+  curated  -> histfeat;
+  curated  -> featlib;
+  histfeat -> featlib [label="  history features"];
+
+  featlib  -> trainpipe [label="  offline path"];
+  featlib  -> batch     [label="  online path\l  (same code)\l"];
+
+  trainpipe -> evaluate;
+  evaluate  -> registry [label="  promote only if\l  criteria are met\l"];
+  registry  -> batch    [label="  load approved\l  model version\l"];
+
+  batch     -> predstore;
+  predstore -> action;
+  action    -> booking  [label="  reminder or call,\l  never a booking refusal\l", style=dashed, constraint=false];
+
+  predstore -> monitor;
+  curated   -> monitor  [label="  realised outcomes"];
+  monitor   -> retrain;
+  retrain   -> trainpipe [label="  new training run", style=dashed];
+}

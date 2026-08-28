@@ -1,0 +1,90 @@
+@page { margin: 18mm 15mm 18mm 15mm; }
+
+body {
+  font-family: "DejaVu Serif", Georgia, serif;
+  font-size: 10.5pt;
+  line-height: 1.45;
+  color: #1c1c1c;
+  max-width: 100%;
+}
+
+h1, h2, h3, h4 {
+  font-family: "DejaVu Sans", Helvetica, Arial, sans-serif;
+  color: #14304f;
+  line-height: 1.25;
+  page-break-after: avoid;
+}
+
+h1 { font-size: 20pt; margin: 0 0 4pt 0; border-bottom: 2px solid #14304f; padding-bottom: 6pt; }
+h2 { font-size: 14pt; margin: 20pt 0 6pt 0; border-bottom: 1px solid #c9d3dd; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 14pt 0 4pt 0; }
+h4 { font-size: 10.5pt; margin: 12pt 0 4pt 0; }
+
+p { margin: 0 0 7pt 0; text-align: left; }
+
+ul, ol { margin: 0 0 8pt 0; padding-left: 18pt; }
+li { margin-bottom: 3pt; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 8pt 0 12pt 0;
+  font-family: "DejaVu Sans", Helvetica, Arial, sans-serif;
+  font-size: 8.5pt;
+  table-layout: auto;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #14304f;
+  color: #ffffff;
+  text-align: left;
+  padding: 5pt 6pt;
+  border: 1px solid #14304f;
+  font-weight: bold;
+}
+
+td {
+  padding: 4pt 6pt;
+  border: 1px solid #ccd5de;
+  vertical-align: top;
+}
+
+tr:nth-child(even) td { background: #f4f7fa; }
+
+code {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.5pt;
+  background: #f0f3f6;
+  padding: 1pt 3pt;
+  border-radius: 2px;
+}
+
+pre {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8pt;
+  background: #f4f7fa;
+  border: 1px solid #d5dee6;
+  border-left: 3px solid #14304f;
+  padding: 8pt 10pt;
+  line-height: 1.35;
+  page-break-inside: avoid;
+  white-space: pre-wrap;
+}
+
+pre code { background: none; padding: 0; font-size: 8pt; }
+
+img { max-width: 100%; display: block; margin: 10pt auto; page-break-inside: avoid; }
+
+hr { border: none; border-top: 1px solid #c9d3dd; margin: 16pt 0; }
+
+blockquote {
+  margin: 8pt 0;
+  padding-left: 10pt;
+  border-left: 3px solid #c9d3dd;
+  color: #444;
+}
+
+strong { color: #14304f; }
+
+em { color: #333; }

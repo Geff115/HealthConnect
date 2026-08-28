@@ -1,5 +1,22 @@
-venv/
-.venv/
+# Python
 __pycache__/
-*.pyc
-data/processed/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Derived data. Raw project resources in data/raw/ are tracked.
+data/processed/*
+!data/processed/.gitkeep
+
+# Model artefacts and experiment output
+models/
+artifacts/
+mlruns/
+
+# Documentation build intermediates
+docs/*.html
+
+# OS
+.DS_Store
+Thumbs.db

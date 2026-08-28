@@ -30,6 +30,23 @@ No model has been trained. Week 4 is the foundation stage.
 
 ---
 
+# Raw project resources
+ 
+Supplied by AnalystLab Africa for the HealthConnect Experience Lab.
+ 
+| File | Description |
+| --- | --- |
+| HealthConnect_Appointment_Data.csv | 5,000 fictional appointment records, 18 columns |
+| HealthConnect_Data_Dictionary.xlsx | Variable definitions for the appointment dataset |
+ 
+These files are read only and are never modified, per the Week 4 brief. Anything
+derived from them is written to `data/processed/`.
+ 
+The HealthConnect Clinic Knowledge Base is not held here. It is a Generative AI
+track resource and falls outside the scope of this track.
+
+---
+
 ## Problem framing
 
 Supervised binary classification, one prediction per appointment, scored nightly for appointments in the next 14 days.

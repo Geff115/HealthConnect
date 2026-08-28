@@ -1,0 +1,24 @@
+digraph MLWorkflow {
+  rankdir=TB;
+  nodesep=0.25;
+  ranksep=0.45;
+  fontname="Helvetica";
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, margin="0.20,0.12", penwidth=1.1, fillcolor="#EDF2F7", color="#93A3B5"];
+  edge [fontname="Helvetica", fontsize=9, color="#5A6673", penwidth=1.1];
+
+  s1 [label="1. Ingest\nraw extract, immutable copy", fillcolor="#E6E0F0", color="#A794C4"];
+  s2 [label="2. Validate\nschema, ranges, referential rules", fillcolor="#E6E0F0", color="#A794C4"];
+  s3 [label="3. Label\nbinary target, cancellations removed", fillcolor="#FBE7D3", color="#D9A566"];
+  s4 [label="4. Split\ntemporal holdout, grouped CV inside", fillcolor="#FBE7D3", color="#D9A566"];
+  s5 [label="5. Transform\nfit on train only, one shared module", fillcolor="#FBE7D3", color="#D9A566"];
+  s6 [label="6. Train\nbaseline first, then candidates", fillcolor="#D8ECDF", color="#7FB894"];
+  s7 [label="7. Evaluate\nPR-AUC, recall at capacity, fairness", fillcolor="#D8ECDF", color="#7FB894"];
+  s8 [label="8. Register\nartefact, metrics, data version, seed", fillcolor="#D8ECDF", color="#7FB894"];
+  s9 [label="9. Score\nnightly batch, write to store", fillcolor="#F5DADA", color="#CE8E8E"];
+  s10 [label="10. Monitor\ndrift, calibration, realised outcomes", fillcolor="#E3E7EB", color="#9AA5B1"];
+
+  s1 -> s2 -> s3 -> s4 -> s5 -> s6 -> s7 -> s8 -> s9 -> s10;
+  s10 -> s6 [label="  retrain", style=dashed, constraint=false];
+  s2 -> s1 [label="  reject and\l  re-extract\l", style=dashed, constraint=false];
+  s7 -> s6 [label="  iterate", style=dashed, constraint=false];
+}
